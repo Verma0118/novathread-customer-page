@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaThread — Essential Hoodie</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FAF9F6;
+      --text: #1A1A2E;
+      --teal: #1A9E8F;
+      --sand: #E8DCC8;
+      --green: #4CAF50;
+      --border: #E0DDD5;
+      --gold: #D4A843;
+      --bg-footer: #F0EDE6;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Section 1: Hero ── */
+    .hero {
+      padding: 80px 0 60px;
+    }
+
+    .hero-inner {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .product-image {
+      width: 260px;
+      min-width: 260px;
+      height: 320px;
+      background: #A8B5A0;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .hoodie-svg {
+      width: 80px;
+      opacity: 0.85;
+    }
+
+    .product-image-label {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-info {
+      flex: 1;
+      padding-top: 8px;
+    }
+
+    .hero-info h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .hero-price {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .score-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) 0% 92%, #E0DDD5 92% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-ring-inner {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-num {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .score-denom {
+      font-family: sans-serif;
+      font-size: 10px;
+      color: #888;
+    }
+
+    .score-checks {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .score-checks span {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* ── Section 2: Timeline ── */
+    .timeline-section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: var(--teal);
+      border-radius: 3px;
+    }
+
+    .timeline-step {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -29px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--bg);
+      outline: 2px solid var(--teal);
+    }
+
+    .step-title {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-line {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .callout {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #FFF8EE;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #6B4C00;
+    }
+
+    .callout strong {
+      color: #5A3E00;
+    }
+
+    /* ── Section 3: Scorecard ── */
+    .scorecard-section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .score-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .score-card-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .score-card-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .score-card-value {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .score-card-context {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 3px;
+    }
+
+    /* ── Section 4: Supplier ── */
+    .supplier-section {
+      padding: 60px 0;
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+    }
+
+    .supplier-card {
+      background: white;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 28px 28px 24px;
+    }
+
+    .supplier-name {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .supplier-score {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .supplier-score-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .supplier-stars {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--gold);
+    }
+
+    .supplier-meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ── Section 5: QR ── */
+    .qr-section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .qr-code {
+      width: 120px;
+      height: 120px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 2px;
+      margin: 0 auto 20px;
+      padding: 8px;
+      background: white;
+      border: 2px solid var(--text);
+      border-radius: 8px;
+    }
+
+    .qr-cell {
+      border-radius: 1px;
+    }
+
+    .qr-cell.b { background: #1A1A2E; }
+    .qr-cell.w { background: #FAF9F6; }
+
+    .qr-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .qr-sub {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 14px;
+    }
+
+    .qr-link {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: var(--teal);
+      text-decoration: underline;
+      cursor: default;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--bg-footer);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+
+    .footer-tagline {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Section 1: Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Product image placeholder -->
+        <div class="product-image">
+          <svg class="hoodie-svg" viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 8 C28 8 35 14 40 14 C45 14 52 8 52 8 L68 20 L60 28 L58 28 L58 62 L22 62 L22 28 L20 28 L12 20 Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
+            <path d="M28 8 L22 28" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M52 8 L58 28" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 14 C34 14 36 18 40 18 C44 18 46 14 46 14" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="product-image-label">Essential Hoodie</div>
+        </div>
+
+        <!-- Product info -->
+        <div class="hero-info">
+          <h1>NovaThread Essential Hoodie</h1>
+          <div class="hero-price">$50.00</div>
+          <div class="hero-meta">Sage Green · Size M</div>
+
+          <div class="score-ring-wrap">
+            <div class="score-ring">
+              <div class="score-ring-inner">
+                <div class="score-num">92</div>
+                <div class="score-denom">/100</div>
+              </div>
+            </div>
+            <div class="score-checks">
+              <span>✓ Ethically Sourced</span>
+              <span>✓ USMCA Qualified</span>
+              <span>✓ Carbon Tracked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 2: Timeline ── -->
+  <section class="timeline-section">
+    <div class="container">
+      <h2 class="section-heading">Where This Hoodie Came From</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="step-title">Raw Material — Organic Cotton</div>
+          <div class="step-line">Sourced from Guanajuato, Mexico</div>
+          <div class="step-line">Yarn spun at Hilaturas del Norte, Monterrey</div>
+          <span class="badge">GOTS Certified</span>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="step-title">Fabric Production — Knitted Jersey Fabric</div>
+          <div class="step-line">Produced at Textiles del Bajío, Aguascalientes, Mexico</div>
+          <span class="badge">OEKO-TEX Standard 100</span>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="step-title">Cut &amp; Sewn — Manufacturing</div>
+          <div class="step-line">Assembled at Planta Verde Textiles, Puebla, Mexico</div>
+          <div class="step-line">47 workers employed at this facility</div>
+          <span class="badge">WRAP Certified · Fair Wage Verified</span>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="step-title">Ground Freight — Shipping</div>
+          <div class="step-line">Puebla → Dallas Distribution Center</div>
+          <div class="step-line">1,180 miles · 2 days transit</div>
+          <div class="callout"><strong>Industry avg:</strong> 8,400 miles · 28 days</div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="step-title">To Your Door — Delivered</div>
+          <div class="step-line">Last mile from Dallas DC</div>
+          <div class="step-line">Total carbon: 2.1 kg CO₂e</div>
+          <div class="callout"><strong>86% lower</strong> than industry average</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 3: Sustainability Scorecard ── -->
+  <section class="scorecard-section">
+    <div class="container">
+      <h2 class="section-heading">Impact at a Glance</h2>
+      <div class="score-grid">
+
+        <div class="score-card">
+          <div class="score-card-icon">🌿</div>
+          <div class="score-card-label">Materials</div>
+          <div class="score-card-value">100% Organic</div>
+          <div class="score-card-context">GOTS certified, pesticide-free</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-card-icon">🌍</div>
+          <div class="score-card-label">Carbon Footprint</div>
+          <div class="score-card-value">2.1 kg CO₂e</div>
+          <div class="score-card-context">86% below industry avg</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:86%"></div></div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-card-icon">💧</div>
+          <div class="score-card-label">Water Usage</div>
+          <div class="score-card-value">1,200 L</div>
+          <div class="score-card-context">40% below conventional cotton</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:60%"></div></div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-card-icon">🤝</div>
+          <div class="score-card-label">Worker Wages</div>
+          <div class="score-card-value">Fair Trade</div>
+          <div class="score-card-context">Above local living wage</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:95%"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 4: Supplier Profile ── -->
+  <section class="supplier-section">
+    <div class="container">
+      <h2 class="section-heading">Your Supplier</h2>
+      <div class="supplier-card">
+        <div class="supplier-name">Planta Verde Textiles</div>
+        <div class="supplier-score">4.7</div>
+        <div class="supplier-score-label">/ 5.0 Supplier Score</div>
+        <div class="supplier-stars">★★★★<span style="opacity:0.35">★</span></div>
+        <div class="supplier-meta">
+          <span>📍 Puebla, Mexico</span>
+          <span>🏭 Est. 2014 · 312 employees</span>
+          <span>📋 WRAP · OEKO-TEX · GOTS</span>
+          <span>📊 On-Time: 96% · Defects: 1.2%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 5: QR ── -->
+  <section class="qr-section">
+    <div class="container">
+      <!-- Fake QR code — 6x6 grid -->
+      <div class="qr-code">
+        <!-- Row 1 -->
+        <div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div>
+        <!-- Row 2 -->
+        <div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div>
+        <!-- Row 3 -->
+        <div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell b"></div>
+        <!-- Row 4 -->
+        <div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div>
+        <!-- Row 5 -->
+        <div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell w"></div>
+        <!-- Row 6 -->
+        <div class="qr-cell b"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell b"></div>
+      </div>
+      <div class="qr-label">Scan to verify this product's journey</div>
+      <div class="qr-sub">Every NovaThread product has a unique trace code.</div>
+      <div class="qr-link">Learn more about The Transparent Thread →</div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-copy">© 2026 NovaThread · The Transparent Thread</div>
+      <div class="footer-links">About · Sustainability · Privacy</div>
+      <div class="footer-tagline">Because you deserve to know.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
